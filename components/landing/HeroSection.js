@@ -25,9 +25,10 @@ export default function HeroSection() {
         alignItems: "center",
       }}
     >
-      <div>
+      <div className="anim-fade-slide">
         <Badge>Group Travel Made Effortless</Badge>
         <h1
+          className="anim-fade-slide anim-delay-1"
           style={{
             fontSize: "clamp(30px, 4.5vw, 44px)",
             lineHeight: 1.15,
@@ -38,7 +39,7 @@ export default function HeroSection() {
           Plan Trips Together with Your Friends
         </h1>
         <p
-          className="muted"
+          className="muted anim-fade-slide anim-delay-2"
           style={{
             fontSize: "16px",
             lineHeight: 1.6,
@@ -78,7 +79,7 @@ export default function HeroSection() {
         </form>
       </div>
 
-      <div>
+      <div className="anim-image-reveal">
         <img
           src="/images/travel-hero.svg"
           alt="Friends planning a group trip together"
