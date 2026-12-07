@@ -8,7 +8,7 @@ export default function Navbar() {
 
   const links = [
     { href: "/", label: "Home" },
-    { href: "/create", label: "Create Trip" },
+    { href: "/#features", label: "Features" },
     { href: "/trip/GOA2026", label: "Demo Trip" },
   ];
 
@@ -17,15 +17,16 @@ export default function Navbar() {
       style={{
         position: "sticky",
         top: 0,
-        zIndex: 30,
-        background: "var(--card)",
+        zIndex: 40,
+        background: "rgba(255, 255, 255, 0.85)",
         borderBottom: "1px solid var(--border)",
-        backdropFilter: "blur(8px)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
       }}
     >
       <div
         style={{
-          maxWidth: "960px",
+          maxWidth: "1040px",
           margin: "0 auto",
           padding: "12px 16px",
           display: "flex",
@@ -40,24 +41,25 @@ export default function Navbar() {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "8px",
+            gap: "10px",
             textDecoration: "none",
             fontWeight: 800,
-            fontSize: "17px",
+            fontSize: "18px",
             letterSpacing: "-0.02em",
+            color: "#0f172a",
           }}
         >
           <span
             style={{
-              width: "28px",
-              height: "28px",
-              borderRadius: "8px",
+              width: "32px",
+              height: "32px",
+              borderRadius: "10px",
               background: "var(--brand)",
               color: "#fff",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: "15px",
+              fontSize: "16px",
             }}
           >
             ✈
@@ -65,30 +67,33 @@ export default function Navbar() {
           <span>TripSync</span>
         </Link>
 
-        <nav style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <nav style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           {links.map((link) => {
             const active =
               link.href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(link.href);
+                : !link.href.includes("#") && pathname.startsWith(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 style={{
                   textDecoration: "none",
-                  padding: "6px 12px",
+                  padding: "7px 12px",
                   borderRadius: "8px",
                   fontSize: "14px",
                   fontWeight: 600,
                   background: active ? "var(--brand-soft)" : "transparent",
-                  color: active ? "var(--brand-text)" : "var(--text-secondary)",
+                  color: active ? "var(--brand-text)" : "#334155",
                 }}
               >
                 {link.label}
               </Link>
             );
           })}
+          <Link href="/create" className="btn btn-sm cta-lift">
+            + Create Trip
+          </Link>
         </nav>
       </div>
     </header>
