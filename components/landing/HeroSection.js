@@ -1,8 +1,20 @@
 "use client";
 
-import { Badge } from "../ui";
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Badge, Button } from "../ui";
 
 export default function HeroSection() {
+  const [code, setCode] = useState("");
+  const router = useRouter();
+
+  function handleJoin(e) {
+    e.preventDefault();
+    if (!code.trim()) return;
+    router.push(`/trip/${code.trim().toUpperCase()}`);
+  }
+
   return (
     <section
       style={{
@@ -38,6 +50,32 @@ export default function HeroSection() {
           collect UPI pool payments, build a shared itinerary, and settle expenses in
           one place.
         </p>
+
+        <div className="row" style={{ marginBottom: "16px" }}>
+          <Link href="/create" className="btn cta-lift">
+            + Create Trip
+          </Link>
+          <Link href="/trip/GOA2026" className="btn btn-secondary cta-lift">
+            Explore Demo (GOA2026)
+          </Link>
+        </div>
+
+        <form
+          onSubmit={handleJoin}
+          className="row"
+          style={{ alignItems: "stretch", maxWidth: "380px" }}
+        >
+          <input
+            aria-label="Join with invite code"
+            placeholder="Enter invite code (e.g. GOA2026)"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            style={{ flex: 1, margin: 0 }}
+          />
+          <Button type="submit" variant="secondary" className="cta-lift">
+            Join With Code
+          </Button>
+        </form>
       </div>
 
       <div>
