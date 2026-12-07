@@ -1,5 +1,6 @@
 import "./globals.css";
 import Navbar from "../components/Navbar";
+import OfflineBanner from "../components/OfflineBanner";
 
 export const metadata = {
   title: "TripSync — Group Trip Planner",
@@ -10,6 +11,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <OfflineBanner />
         <Navbar />
         {children}
       </body>
