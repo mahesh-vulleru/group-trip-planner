@@ -49,8 +49,12 @@ export default function FeaturesSection() {
       </div>
 
       <div className="grid-3">
-        {FEATURES.map((f) => (
-          <Card key={f.title} className="feature-card">
+        {FEATURES.map((f, idx) => (
+          <Card
+            key={f.title}
+            className="feature-card anim-fade-slide"
+            style={{ animationDelay: `${0.08 * (idx + 1)}s` }}
+          >
             <div style={{ fontSize: "28px", marginBottom: "8px" }}>{f.icon}</div>
             <Badge tone="muted">{f.tag}</Badge>
             <h3 style={{ margin: "10px 0 6px", fontSize: "18px" }}>{f.title}</h3>
