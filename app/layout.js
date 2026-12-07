@@ -1,14 +1,18 @@
 import "./globals.css";
+import Navbar from "../components/Navbar";
 
 export const metadata = {
-  title: "Group Trip Planner",
-  description: "Plan trips with friends: vote, pay and split in one place.",
+  title: "TripSync — Group Trip Planner",
+  description: "Plan trips with friends: vote, pay, itinerary, and split expenses in one place.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }
