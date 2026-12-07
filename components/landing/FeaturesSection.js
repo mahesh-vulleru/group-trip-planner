@@ -9,6 +9,18 @@ const FEATURES = [
     title: "Aligned From Day One",
     desc: "Everyone shares their budget, vibe, and available dates in one place—no more lost messages.",
   },
+  {
+    icon: "🗳️",
+    tag: "Voting & Polls",
+    title: "Democratic Destination Polls",
+    desc: "Compare destinations with per-person cost estimates and lock the winning spot with live votes.",
+  },
+  {
+    icon: "💰",
+    tag: "Shared Budgets",
+    title: "Transparent Group Budgets",
+    desc: "Track group expenses in real time and get minimized who-owes-whom settle-up transfers.",
+  },
 ];
 
 export default function FeaturesSection() {
