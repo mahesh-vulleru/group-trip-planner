@@ -21,6 +21,18 @@ const FEATURES = [
     title: "Transparent Group Budgets",
     desc: "Track group expenses in real time and get minimized who-owes-whom settle-up transfers.",
   },
+  {
+    icon: "🗓️",
+    tag: "Itinerary",
+    title: "Day-by-Day Itinerary",
+    desc: "Auto-draft your schedule, add activities together, and upvote the best spots to visit.",
+  },
+  {
+    icon: "⚡",
+    tag: "UPI Payments",
+    title: "Instant UPI Pool Tracker",
+    desc: "Collect advance pool contributions via UPI intent links and see who has paid at a glance.",
+  },
 ];
 
 export default function FeaturesSection() {
